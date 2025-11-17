@@ -1,0 +1,62 @@
+<ion-content class="ion-padding carrito-content">
+
+  <!-- Carrito vacío -->
+  <div *ngIf="carrito.length === 0" class="carrito-vacio fade-in">
+    <ion-icon name="cart-outline" class="carrito-icon"></ion-icon>
+    <p class="texto-vacio">Aún no has seleccionado ningún producto</p>
+  </div>
+
+  <!-- Carrito con productos -->
+  <ion-list *ngIf="carrito.length > 0" class="fade-in">
+    <ion-item-sliding *ngFor="let item of carrito; let i = index">
+      <ion-item class="item-producto">
+        <ion-thumbnail slot="start">
+          <img [src]="item.producto.imagen" />
+        </ion-thumbnail>
+
+        <ion-label class="info-producto">
+          <h2>{{ item.producto.nombre }}</h2>
+          <!-- Mostrar presentación si existe -->
+          <p *ngIf="item.producto.presentacion" class="presentacion">
+            Presentación: {{ item.producto.presentacion }}
+          </p>
+          <!-- Mostrar el precio correcto -->
+          <p class="precio">${{ getPrecioProducto(item.producto) }}</p>
+        </ion-label>
+
+        <!-- Sección de cantidad y botón -->
+        <div class="cantidad-control">
+          <span class="cantidad-badge">x{{ item.cantidad }}</span>
+          <ion-button fill="clear" color="danger" size="small" (click)="eliminarUnidad(i)">
+            <ion-icon name="remove-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" expandable (click)="eliminarUnidad(i)">
+          <ion-icon name="trash-bin-outline" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Total y acciones -->
+  <ion-card *ngIf="carrito.length > 0" class="card-total fade-in-up">
+    <ion-card-content class="ion-text-center">
+      <h3>Total a pagar</h3>
+      <h1 class="total-precio">${{ total.toFixed(2) }}</h1>
+
+      <ion-button expand="block" color="success" [href]="linkWhatsApp" target="_blank">
+        <ion-icon name="logo-whatsapp" slot="start"></ion-icon>
+        Enviar pedido
+      </ion-button>
+
+      <ion-button expand="block" color="danger" (click)="vaciarCarrito()">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Vaciar carrito
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

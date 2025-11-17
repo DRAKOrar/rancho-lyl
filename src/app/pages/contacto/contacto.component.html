@@ -1,0 +1,71 @@
+<ion-content class="ion-padding">
+
+  <!-- 🟢 Estado actual según hora y día -->
+  <ion-card class="estado-card" color="{{ estadoActual.abierto ? 'success' : 'danger' }}">
+    <ion-card-content class="ion-text-center">
+      <ion-icon name="time" class="estado-icon" style="color: #252A34;"></ion-icon>
+      <h2>{{ estadoActual.mensaje }}</h2>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 🗓️ Horarios semanales -->
+  <ion-accordion-group expand="inset">
+    <ion-accordion value="horarios">
+      <ion-item slot="header">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        <ion-label>
+          <strong>Ver horarios semanales</strong>
+        </ion-label>
+      </ion-item>
+      <div slot="content" class="accordion-content fade-in">
+        <ion-list lines="none">
+          <ion-item *ngFor="let dia of diasSemana; index as i" class="horario-item">
+            <ion-icon name="alarm-outline" slot="start" color="primary"></ion-icon>
+            <ion-label *ngIf="horariosPorDia[i] as horario; else cerrado">
+              <strong>{{ dia }}:</strong>
+              {{ formatoHora(horario.apertura) }} - {{ formatoHora(horario.cierre) }}
+            </ion-label>
+            <ng-template #cerrado>
+              <ion-label><strong>{{ dia }}:</strong> ❌ Cerrado</ion-label>
+            </ng-template>
+          </ion-item>
+        </ion-list>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <!-- 📍 Dirección y mapa -->
+  <ion-card class="fade-in-up">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="location-outline"></ion-icon>
+        ¿Dónde estamos ubicados?
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ direccion }}</p>
+      <ion-button expand="block" fill="outline" color="tertiary" [href]="googleMapsLink" target="_blank">
+        <ion-icon name="map-outline" slot="start"></ion-icon>
+        Ver en Google Maps
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 📞 Contacto por WhatsApp -->
+  <ion-card class="fade-in-up">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="logo-whatsapp"></ion-icon>
+        Contáctanos
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Teléfono: {{ telefono }}</p>
+      <ion-button expand="block" color="success" [href]="whatsappLink" target="_blank">
+        <ion-icon name="chatbox-ellipses-outline" slot="start"></ion-icon>
+        Escribir por WhatsApp
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,113 @@
+ion-content {
+  --background: #EAEAEA;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.estado-card{
+  margin-top: 30px;
+}
+
+ion-header {
+  --background: #08D9D6;
+  ion-title {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+ion-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+  background-color: white;
+}
+
+ion-card:hover {
+  transform: translateY(-3px);
+}
+
+ion-card-title {
+  color: #252A34;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+ion-card-content {
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  color: #252A34;
+}
+
+ion-button {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+ion-button:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+ion-button[color="success"] {
+  --background: #08D9D6;
+  --background-hover: #07c1be;
+  --color: white;
+}
+
+ion-button[color="tertiary"] {
+  --background: #FF2E63;
+  --color: white;
+}
+
+.estado-card {
+  transition: background-color 0.3s ease;
+}
+
+.estado-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+  color: white;
+}
+
+ion-item[slot="header"] {
+  --background: #08D9D6;
+  color: white;
+  font-weight: bold;
+}
+
+ion-item[slot="header"] ion-icon {
+  color: white;
+  margin-right: 8px;
+}
+
+.horario-item {
+  transition: background-color 0.3s ease;
+}
+
+.horario-item:hover {
+  background-color: #f2f2f2;
+  border-radius: 8px;
+}
+
+// ANIMACIONES
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.fade-in-up {
+  animation: fadeIn 0.6s ease forwards;
+  transition-delay: 0.1s;
+}

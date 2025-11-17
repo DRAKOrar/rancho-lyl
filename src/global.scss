@@ -18,6 +18,8 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
+
+
 /* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
@@ -34,4 +36,36 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css';
+body, ion-content, ion-label, ion-title, ion-card-title {
+  font-family: 'Poppins', sans-serif;
+  color: var(--ion-color-tertiary);
+}
+
+ion-tab-button.ion-selected {
+  position: relative;
+}
+
+ion-tab-button.ion-selected::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 3px;
+  background-color: #FF2E63; // rosa fuerte
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+}
+ */
+
+ @keyframes carritoBounce {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.3); }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.carrito-animado {
+  animation: carritoBounce 0.5s ease-in-out;
+}
